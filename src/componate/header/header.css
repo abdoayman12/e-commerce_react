@@ -1,0 +1,301 @@
+/* top header */
+header{
+    position: fixed;
+    right: 0;
+    left: 0;
+    top: 0;
+    background-color: var(--white_color);
+    z-index: 1000;
+}
+.top_header .container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+.top_header .logo{
+    width: 160px;
+}
+.top_header .box-search{
+    width: 500px;
+    display: flex;
+    align-items: center;
+    background-color: var(--bg_color);
+    border-radius: 30px;
+    border: 1px solid var(--main_color);
+}
+.top_header .box-search input{
+    width: 440px;
+    height: 45px;
+    padding: 5px 15px 5px 20px;
+    border-radius: 30px 0 0 30px;
+    background-color: var(--bg_color);
+}
+.top_header .box-search button{
+    background-color: var(--main_color);
+    width: 60px;
+    height: 45px;
+    border-radius: 0 30px 30px 0;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+/* search */
+.container-form{
+    position: relative;
+}
+.container-form .search_result{
+    position: absolute;
+    width: 100%;
+    top: 100%;
+    left: 0;
+    background-color: var(--white_color);
+    border: 1px solid var(--border_color);
+    border-top: none;
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+.container-form .search_result li{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px;
+    border-bottom: 1px solid var(--border_color);
+    cursor: pointer;
+}
+.container-form .search_result li:last-child{
+    border: none;
+}
+.container-form .search_result li img{
+    width: 30px;
+}
+.container-form .search_result li span{
+    font-size: 14px;
+}
+/* search */
+.top_header .icon-btn{
+    display: flex;
+    gap: 30px;
+}
+.top_header .icon-btn .icon{
+    position: relative;
+    cursor: pointer;
+}
+.top_header .icon-btn .icon svg{
+    font-size: 22px;
+}
+.top_header .icon-btn .icon .count{
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    background-color: var(--main_color);
+    color: var(--white_color);
+    width: 20px;
+    height: 20px;
+    text-align: center;
+    line-height: 20px;
+    border-radius: 50%;
+    font-size: 12px;
+}
+@media (max-width: 1100px) {
+    .top_header .logo{
+        width: 140px;
+    }
+    .top_header .container{
+        flex-wrap: wrap;
+    }
+    .container-form{
+        display: flex;
+        justify-content: center;
+    }
+    .top_header .container .container-form{
+        order: 3;
+        width: 90%;
+        margin: 20px auto;
+    }
+    .top_header .container .container-form .box-search{
+        width: 90%;
+    }
+    .top_header .container .container-form .box-search input{
+        width: 100%;
+    }
+    .top_header .icon-btn .icon svg{
+        font-size: 20px;
+    }
+    .top_header .icon-btn .icon .count{
+        width: 18px;
+        height: 18px;
+        line-height: 18px;
+        font-size: 11px;
+    }
+}
+@media (max-width: 600px) {
+    .top_header .logo{
+        width: 120px;
+    }
+    .top_header .container .container-form .box-search{
+        width: 100%;
+    }
+}
+/* top header */
+/* bottom header */
+.bottomHeader{
+    background-color: var(--main_color);
+}
+.bottomHeader .container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.bottomHeader .container .nav{
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    height: 50px;
+}
+.bottomHeader .container .nav .icon_Nav{
+    display: none;
+    font-size: 25px;
+    margin-top: 5px;
+    color: var(--white_color);
+    cursor: pointer;
+    transition: .3s ease-in-out;
+}
+.bottomHeader .container .nav .icon_Nav:hover{
+    scale: 1.2;
+}
+.bottomHeader .category-nav{
+    width: 220px;
+    height: 100%;
+    position: relative;
+}
+.bottomHeader .btn-category{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    color: white;
+    cursor: pointer;
+}
+.bottomHeader .btn-category h3{
+    color: white;
+    font-size: 17px;
+}
+.bottomHeader .btn-category svg{
+    font-size: 15px;
+}
+.bottomHeader .category-nav .list{
+    position: absolute;
+    width: 100%;
+    top: 100%;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--white_color);
+    border: 1px solid #999;
+    border-top: none;
+    max-height: 400px;
+    overflow-y: auto;
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    z-index: 10000;
+    transition: .3s ease-in-out;
+}
+.bottomHeader .category-nav .list.show{
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+.bottomHeader .category-nav .list a{
+    padding: 15px 10px;
+    border-bottom: 1px solid var(--border_color);
+    font-size: 15px;
+}
+.bottomHeader .category-nav .list a:last-child{
+    border: none;
+}
+.bottomHeader .nav .links-nav{
+    display: flex;
+    text-transform: capitalize;
+    height: 100%;
+}
+.bottomHeader .nav .links-nav li{
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 25px;
+    transition: .3s;
+}
+.bottomHeader .nav .links-nav li.active{
+    background-color: #0079ca;
+}
+.bottomHeader .nav .links-nav li a{
+    color: var(--white_color);
+    transition: .3s;
+}
+.bottomHeader .icons{
+    display: flex;
+    gap: 20px;
+}
+.bottomHeader .icons svg{
+    color: var(--white_color);
+    font-size: 22px;
+    cursor: pointer;
+}
+.bottomHeader .nav .pop-up{
+    position: fixed;
+    backdrop-filter: blur(4px);
+    inset: 0;
+    background-color: rgba(40, 40, 48, 0.90);
+    z-index: 100000;
+}
+.bottomHeader .nav .modal{
+    position: relative;
+    width: 75%;
+    margin: 30px auto;
+    padding: 10px 20px;
+    border-radius: 10px;
+    background-color: transparent;
+    border: 2px solid var(--main_color);
+    animation: myModalAnim 1s ease 1;
+}
+.bottomHeader .nav .modal .close-icon{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: transparent;
+    font-size: 35px;
+    color: #999;
+    cursor: pointer;
+    transition: .3s;
+}
+.bottomHeader .nav .modal .close-icon:hover{
+    color: crimson;
+    top: 6px;
+    transform: rotate(180deg);
+}
+.bottomHeader .nav .modal li:nth-child(1){
+    margin-top: 15px;
+}
+.bottomHeader .nav .modal li:not(:first-child){
+    border-bottom: 1px solid #0079caa9;
+    padding: 10px 0;
+    text-transform: capitalize;
+}
+.bottomHeader .nav .modal li a{
+    color: var(--main_color);
+}
+@keyframes myModalAnim {
+    0%{scale: 0;}
+    60%{scale: 1.15;}
+    100%{scale: 1;}
+}
+@media (max-width: 970px) {
+    .bottomHeader .nav .links-nav{
+        display: none;
+    }
+    .bottomHeader .container .nav .icon_Nav{
+        display: block;
+    }
+}
+/* bottom header */
